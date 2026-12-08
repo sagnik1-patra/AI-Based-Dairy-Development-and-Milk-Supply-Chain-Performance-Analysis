@@ -1,0 +1,86 @@
+project:
+  name: AIS-Based Dairy Development and Milk Supply Chain Performance Analysis
+  version: 1.0.0
+  created_at: '2026-12-08T11:53:08.659238'
+  experimental: true
+dataset:
+  path: C:\Users\sagni\Downloads\AI-Based Dairy Development and Milk Supply Chain
+    Performance Analysis\dairy_development_2018.csv
+  records: 23
+  base_year: 2015-16
+  target_year: 2016-17
+  scenario_year: 2017-18
+  range_handling: Midpoint
+ais:
+  algorithm: CLONALG
+  population_size: 12
+  generations: 15
+  selection_size: 4
+  clone_factor: 3
+  mutation_rate: 0.15
+  random_injection: 2
+  fitness_function: Training Cross-Validation MAE
+  objective: Minimize
+training:
+  random_state: 42
+  test_size: 0.25
+  cross_validation_folds: 4
+  features:
+  - Log_Base_Value
+  - Category_Administration
+  - Category_Cooperative Development
+  - Category_Infrastructure
+  - Category_Milk Marketing
+  - Category_Milk Procurement
+  - Category_Milk Production
+  - Category_Supply Chain
+  - Unit_Count
+  - Unit_LLPD
+  - Unit_Lakh
+  - Unit_MT per Day
+  target: Growth_Rate
+models:
+  selected_model: AIS_ANN
+  optimized_parameters:
+    AIS_Ridge_Regression:
+      alpha: 100.00000000000004
+    AIS_Decision_Tree:
+      max_depth: 5
+      min_samples_leaf: 2
+      min_samples_split: 3
+    AIS_Random_Forest:
+      n_estimators: 38
+      max_depth: 6
+      min_samples_leaf: 4
+    AIS_Gradient_Boosting:
+      n_estimators: 40
+      learning_rate: 0.005198040122018197
+      max_depth: 2
+      min_samples_leaf: 3
+    AIS_SVR:
+      C: 2.377072407015549
+      gamma: 0.06762654143440906
+      epsilon: 0.010280458796283162
+    AIS_ANN:
+      hidden_neurons: 24
+      alpha: 0.0014697116115960029
+      learning_rate_init: 0.00010000000000000009
+  best_cv_scores:
+    Baseline_No_Growth: 7.795564049310859
+    AIS_Ridge_Regression: 8.517465241475367
+    AIS_Decision_Tree: 9.480497557427483
+    AIS_Random_Forest: 8.558681792354461
+    AIS_Gradient_Boosting: 8.463453545263238
+    AIS_SVR: 7.63117459037523
+    AIS_ANN: 7.524475150711079
+output:
+  directory: C:\Users\sagni\Downloads\AI-Based Dairy Development and Milk Supply Chain
+    Performance Analysis
+  prefix: ais_
+limitations:
+- Only two financial years are available.
+- The dataset contains 23 heterogeneous indicators.
+- AIS optimization is experimental.
+- R-squared is not classification accuracy.
+- Future projections are unvalidated scenarios.
+- Keras ANN uses transferred MLP hyperparameters.

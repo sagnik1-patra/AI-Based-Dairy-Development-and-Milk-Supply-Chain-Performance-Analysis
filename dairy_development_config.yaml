@@ -1,0 +1,83 @@
+project:
+  name: AI-Based Dairy Development and Milk Supply Chain Performance Analysis
+  version: 1.0.0
+  domain: Dairy Development
+  task: Experimental Regression
+  created_at: '2026-12-08T11:26:25.248605'
+  experimental: true
+dataset:
+  file: dairy_development_2018.csv
+  path: C:\Users\sagni\Downloads\AI-Based Dairy Development and Milk Supply Chain
+    Performance Analysis\dairy_development_2018.csv
+  records: 23
+  base_year: 2015-16
+  target_year: 2016-17
+  scenario_year: 2017-18
+  range_handling: Midpoint
+  missing_value_handling: Drop invalid rows
+preprocessing:
+  scaling: StandardScaler
+  encoding: OneHotEncoding
+  numeric_transformation: log1p
+  features:
+  - Log_Base_Value
+  - Category_Administration
+  - Category_Cooperative Development
+  - Category_Infrastructure
+  - Category_Milk Marketing
+  - Category_Milk Procurement
+  - Category_Milk Production
+  - Category_Supply Chain
+  - Unit_Count
+  - Unit_LLPD
+  - Unit_Lakh
+  - Unit_MT per Day
+  target: Growth_Rate
+  target_unit: Percentage points
+training:
+  random_state: 42
+  test_size: 0.25
+  cross_validation_folds: 4
+  epochs: 150
+  batch_size: 4
+  optimizer: Adam
+  loss: mean_squared_error
+  early_stopping: true
+  patience: 20
+models:
+  classical_models:
+  - Baseline_No_Growth
+  - Linear_Regression
+  - Decision_Tree
+  - Random_Forest
+  - Gradient_Boosting
+  - Support_Vector_Regression
+  neural_network:
+    hidden_layers:
+    - 16
+    - 8
+    - 4
+    activation: relu
+    output_activation: linear
+    dropout: 0.1
+    learning_rate: 0.001
+  selected_classical_model: Baseline_No_Growth
+  selection_metric: Training CV MAE
+evaluation:
+  metrics:
+  - MAE
+  - MSE
+  - RMSE
+  - R2_Score
+limitations:
+- Only two financial years are available.
+- Indicators have heterogeneous measurement units.
+- Models are experimental and not validated forecasts.
+- ANN performance may be unstable due to limited samples.
+- An increase in an indicator does not necessarily imply improvement.
+output:
+  directory: C:\Users\sagni\Downloads\AI-Based Dairy Development and Milk Supply Chain
+    Performance Analysis
+  h5_model: dairy_development_model.h5
+  pkl_model: dairy_development_model.pkl
+  json_metadata: dairy_development_metadata.json

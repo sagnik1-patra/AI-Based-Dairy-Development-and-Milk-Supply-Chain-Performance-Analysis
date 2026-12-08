@@ -1,0 +1,88 @@
+project:
+  name: PSO-Based Dairy Development and Milk Supply Chain Performance Analysis
+  version: 1.0.0
+  created_at: '2026-12-08T13:40:43.849884'
+  experimental: true
+dataset:
+  path: C:\Users\sagni\Downloads\AI-Based Dairy Development and Milk Supply Chain
+    Performance Analysis\dairy_development_2018.csv
+  records: 23
+  base_year: 2015-16
+  target_year: 2016-17
+  scenario_year: 2017-18
+  range_handling: Midpoint
+pso:
+  algorithm: Particle Swarm Optimization
+  swarm_size: 20
+  max_iterations: 20
+  inertia_weight_max: 0.9
+  inertia_weight_min: 0.4
+  cognitive_coefficient: 1.5
+  social_coefficient: 1.5
+  velocity_limit: 0.2
+  fitness_function: Training Cross-Validation MAE
+  objective: Minimize
+training:
+  random_state: 42
+  test_size: 0.25
+  cross_validation_folds: 4
+  features:
+  - Log_Base_Value
+  - Category_Administration
+  - Category_Cooperative Development
+  - Category_Infrastructure
+  - Category_Milk Marketing
+  - Category_Milk Procurement
+  - Category_Milk Production
+  - Category_Supply Chain
+  - Unit_Count
+  - Unit_LLPD
+  - Unit_Lakh
+  - Unit_MT per Day
+  target: Growth_Rate
+models:
+  selected_model: PSO_ANN
+  optimized_parameters:
+    PSO_Ridge_Regression:
+      alpha: 100.00000000000004
+    PSO_Decision_Tree:
+      max_depth: 6
+      min_samples_leaf: 2
+      min_samples_split: 3
+    PSO_Random_Forest:
+      n_estimators: 38
+      max_depth: 5
+      min_samples_leaf: 4
+    PSO_Gradient_Boosting:
+      n_estimators: 70
+      learning_rate: 0.005000000000000002
+      max_depth: 3
+      min_samples_leaf: 1
+    PSO_SVR:
+      C: 2.325898709371187
+      gamma: 0.08897956516240339
+      epsilon: 0.010000000000000004
+    PSO_ANN:
+      hidden_neurons: 7
+      alpha: 0.7009620609388879
+      learning_rate_init: 0.00014596153690449957
+  best_cv_scores:
+    Baseline_No_Growth: 7.795564049310859
+    PSO_Ridge_Regression: 8.517465241475367
+    PSO_Decision_Tree: 9.480497557427483
+    PSO_Random_Forest: 8.558681792354461
+    PSO_Gradient_Boosting: 8.306571362415731
+    PSO_SVR: 7.628458887260772
+    PSO_ANN: 7.4576963323544145
+output:
+  directory: C:\Users\sagni\Downloads\AI-Based Dairy Development and Milk Supply Chain
+    Performance Analysis
+  prefix: pso_
+limitations:
+- Only two financial years are available.
+- The dataset contains heterogeneous indicators.
+- PSO optimization is experimental.
+- R-squared is not classification accuracy.
+- Future projections are unvalidated scenarios.
+- Keras ANN uses transferred MLP hyperparameters.
+- PSO optimization does not guarantee better test performance.

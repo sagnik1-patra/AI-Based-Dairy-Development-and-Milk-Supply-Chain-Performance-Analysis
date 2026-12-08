@@ -1,0 +1,131 @@
+{
+    "project_name": "AIS-Based Dairy Development and Milk Supply Chain Performance Analysis",
+    "algorithm": "AIS - CLONALG",
+    "total_indicators": 23,
+    "total_models": 8,
+    "selected_model": "AIS_ANN",
+    "selected_model_cv_mae": 7.524475150711079,
+    "increased_indicators": 11,
+    "decreased_indicators": 2,
+    "stable_indicators": 10,
+    "actual_mean_indicator_growth": 2.391210587630915,
+    "ais_mean_projected_growth": 0.09597524372540782,
+    "model_results": [
+        {
+            "Model": "AIS_SVR",
+            "MAE": 6.2693784617,
+            "MSE": 93.9602002426,
+            "RMSE": 9.6933069818,
+            "R2_Score": -0.3083438789,
+            "CV_MAE": 7.6311745904,
+            "Rank": 1,
+            "Selected_By_Training_CV": false
+        },
+        {
+            "Model": "AIS_ANN",
+            "MAE": 7.0731307813,
+            "MSE": 99.9427669161,
+            "RMSE": 9.9971379362,
+            "R2_Score": -0.3916478147,
+            "CV_MAE": 7.5244751507,
+            "Rank": 2,
+            "Selected_By_Training_CV": true
+        },
+        {
+            "Model": "AIS_Ridge_Regression",
+            "MAE": 6.6816333231,
+            "MSE": 102.4809460009,
+            "RMSE": 10.123287312,
+            "R2_Score": -0.4269905562,
+            "CV_MAE": 8.5174652415,
+            "Rank": 3,
+            "Selected_By_Training_CV": false
+        },
+        {
+            "Model": "AIS_Gradient_Boosting",
+            "MAE": 6.953598908,
+            "MSE": 107.1099063259,
+            "RMSE": 10.3493915921,
+            "R2_Score": -0.4914462714,
+            "CV_MAE": 8.4634535453,
+            "Rank": 4,
+            "Selected_By_Training_CV": false
+        },
+        {
+            "Model": "AIS_Random_Forest",
+            "MAE": 7.9368940385,
+            "MSE": 112.6517397382,
+            "RMSE": 10.6137523873,
+            "R2_Score": -0.56861324,
+            "CV_MAE": 8.5586817924,
+            "Rank": 5,
+            "Selected_By_Training_CV": false
+        },
+        {
+            "Model": "Baseline_No_Growth",
+            "MAE": 6.6681198369,
+            "MSE": 116.279956862,
+            "RMSE": 10.7833184531,
+            "R2_Score": -0.619134159,
+            "CV_MAE": 7.7955640493,
+            "Rank": 6,
+            "Selected_By_Training_CV": false
+        },
+        {
+            "Model": "AIS_Decision_Tree",
+            "MAE": 9.7131247961,
+            "MSE": 163.4171198443,
+            "RMSE": 12.7834705712,
+            "R2_Score": -1.275493112,
+            "CV_MAE": 9.4804975574,
+            "Rank": 7,
+            "Selected_By_Training_CV": false
+        },
+        {
+            "Model": "AIS_Guided_Keras_ANN",
+            "MAE": 11.1337087101,
+            "MSE": 185.6611208404,
+            "RMSE": 13.6257521202,
+            "R2_Score": -1.5852285369,
+            "CV_MAE": null,
+            "Rank": 8,
+            "Selected_By_Training_CV": false
+        }
+    ],
+    "generated_files": [
+        "ais_dairy_development_model.h5",
+        "ais_results.csv",
+        "ais_dairy_development_model.pkl",
+        "ais_predictions.csv",
+        "ais_test_predictions.csv",
+        "ais_accuracy_graph.png",
+        "ais_heatmap.png",
+        "ais_comparison_graph.png",
+        "ais_result_graph.png",
+        "ais_prediction_graph.png",
+        "ais_actual_vs_predicted_graph.png",
+        "ais_convergence_graph.png",
+        "ais_convergence_results.csv",
+        "ais_optimized_parameters.csv",
+        "ais_fitness_graph.png",
+        "ais_ann_training_loss.png",
+        "ais_ann_mae_graph.png",
+        "ais_growth_analysis.png",
+        "ais_category_analysis.csv",
+        "ais_category_analysis.png",
+        "ais_development_status.png",
+        "ais_scenario_comparison.png",
+        "ais_dairy_indicator_analysis.csv",
+        "ais_dairy_development_config.yaml",
+        "ais_dairy_development_metadata.json",
+        "ais_performance_summary.json"
+    ],
+    "limitations": [
+        "Only two financial years are available.",
+        "The dataset contains 23 heterogeneous indicators.",
+        "AIS optimization is experimental.",
+        "R-squared is not classification accuracy.",
+        "Future projections are unvalidated scenarios.",
+        "Keras ANN uses transferred MLP hyperparameters."
+    ]
+}
